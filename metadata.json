@@ -1,0 +1,6 @@
+{
+  "name": "HITS Campus Hub",
+  "description": "Official campus discovery portal for Hindustan Institute of Technology & Science (Padur, Chennai) — hackathons, in-college events, external competitions, and placement openings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

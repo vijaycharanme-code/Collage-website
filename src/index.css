@@ -1,0 +1,179 @@
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';
+@import '@astryxdesign/theme-neutral/theme.css';
+@import '@astryxdesign/core/tailwind-theme.css';
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-astryx-theme="neutral"] {
+  --font-figtree: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ax-bg-body: #F7F7F8;
+  --ax-bg-surface: #FFFFFF;
+  --ax-bg-card: #FFFFFF;
+  --ax-bg-subtle: #F1F2F4;
+  --ax-text-primary: #111214;
+  --ax-text-secondary: #5C6069;
+  --ax-border: rgba(17, 18, 20, 0.09);
+  --ax-border-strong: rgba(17, 18, 20, 0.18);
+  --ax-accent: #18181B;
+  --ax-accent-fg: #F7F7F8;
+}
+
+html.dark,
+html.dark [data-astryx-theme="neutral"] {
+  --ax-bg-body: #111214;
+  --ax-bg-surface: #18191C;
+  --ax-bg-card: #1C1D21;
+  --ax-bg-subtle: #24262B;
+  --ax-text-primary: #F4F5F7;
+  --ax-text-secondary: #9CA1AC;
+  --ax-border: rgba(255, 255, 255, 0.09);
+  --ax-border-strong: rgba(255, 255, 255, 0.18);
+  --ax-accent: #F4F5F7;
+  --ax-accent-fg: #111214;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-figtree);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--ax-bg-body);
+    color: var(--ax-text-primary);
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family: var(--font-figtree);
+    background-color: var(--ax-bg-body);
+    color: var(--ax-text-primary);
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ax-surface {
+    background-color: var(--ax-bg-surface);
+    color: var(--ax-text-primary);
+  }
+
+  .ax-subtle {
+    background-color: var(--ax-bg-subtle);
+  }
+
+  .ax-text-primary {
+    color: var(--ax-text-primary);
+  }
+
+  .ax-text-secondary {
+    color: var(--ax-text-secondary);
+  }
+
+  .ax-border {
+    border-color: var(--ax-border);
+  }
+
+  .ax-card {
+    background-color: var(--ax-bg-card);
+    border: 1px solid var(--ax-border);
+    transition:
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .ax-card:hover {
+    border-color: var(--ax-border-strong);
+    box-shadow: 0 8px 24px rgba(17, 18, 20, 0.08);
+  }
+
+  html.dark .ax-card:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  }
+
+  .ax-card-static {
+    background-color: var(--ax-bg-card);
+    border: 1px solid var(--ax-border);
+  }
+
+  .ax-accent-btn {
+    background-color: var(--ax-accent);
+    color: var(--ax-accent-fg);
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
+  .ax-accent-btn:hover {
+    opacity: 0.9;
+  }
+
+  .ax-accent-btn:active {
+    transform: scale(0.985);
+  }
+
+  .ax-input {
+    background-color: var(--ax-bg-subtle);
+    color: var(--ax-text-primary);
+    border: 1px solid var(--ax-border);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .ax-input::placeholder {
+    color: var(--ax-text-secondary);
+  }
+
+  .ax-input:focus {
+    border-color: var(--ax-border-strong);
+    background-color: var(--ax-bg-surface);
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
